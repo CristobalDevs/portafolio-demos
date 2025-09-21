@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CRISTÓBAL C. — Portafolio Creativo • Diseño Web & Frontend</title>
+  <meta name="description" content="Portafolio de Cristóbal C., diseñador y desarrollador frontend. Creación de sitios web, tiendas online, landings y experiencia de marca. Proyectos reales y casos de estudio.">
+  <meta name="keywords" content="portafolio creativo, diseñador web, frontend developer, landing pages, ecommerce, diseño UI, UX">
+  <meta name="author" content="Cristóbal C.">
+  <link rel="canonical" href="https://tu-dominio-ejemplo.com/" />
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="CRISTÓBAL C. — Portafolio Creativo" />
+  <meta property="og:description" content="Diseño y desarrollo de sitios web orientados a conversión. Revisa proyectos, servicios y casos de estudio." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80&auto=format&fit=crop" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0f172a">
+
+  <!-- Fonts (preconnect) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b1220; --panel:#071026; --muted:#9aa8b6; --accent:#06b6d4; --glass: rgba(255,255,255,0.03);
+      --maxw:1200px; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:#e6eef6; background:linear-gradient(180deg,#061022 0%,var(--bg) 100%);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; line-height:1.5;
+    }
+    .wrap{max-width:var(--maxw); margin:0 auto; padding:28px;}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0}
+    .brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit}
+    .logo{width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:grid;place-items:center;font-weight:800}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
+    nav a:hover{color:var(--accent)}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:28px 0}
+    .eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:0.6px}
+    h1{font-size:40px;margin:8px 0;color:#fff;line-height:1.05}
+    p.lead{color:var(--muted);font-size:16px;margin:0 0 18px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:12px 18px;border-radius:10px;font-weight:700;border:0;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#7c3aed);color:#021026}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .card{background:var(--panel);border-radius:12px;padding:18px;box-shadow:0 8px 40px rgba(2,6,23,0.6)}
+    .skills{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .skill{background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:999px;font-weight:700;font-size:13px;color:var(--muted)}
+    /* Portfolio grid */
+    .filters{display:flex;gap:8px;margin:20px 0;flex-wrap:wrap}
+    .filter{background:transparent;border:1px solid rgba(255,255,255,0.05);padding:8px 12px;border-radius:999px;cursor:pointer;color:var(--muted)}
+    .filter.active{background:var(--accent);color:#021026;border-color:transparent}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px}
+    .project{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .25s}
+    .project:hover{transform:translateY(-6px)}
+    .project img{width:100%;height:220px;object-fit:cover;display:block}
+    .project-body{padding:12px}
+    .tag{font-size:12px;color:var(--muted);margin-bottom:8px;display:inline-block}
+    .proj-title{font-weight:800;margin:0 0 6px;color:#fff}
+    .proj-desc{color:var(--muted);font-size:14px;margin:0}
+    /* Case study modal */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;padding:24px;z-index:2000}
+    .modal.show{display:flex}
+    .modal-card{max-width:1000px;width:100%;background:linear-gradient(180deg,#071228,#0b1220);border-radius:12px;padding:20px;overflow:auto;max-height:90vh}
+    .modal-grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    .modal img{width:100%;border-radius:8px}
+    .meta{color:var(--muted);font-size:13px;margin-bottom:8px}
+    /* Blog */
+    .blog{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+    .post{background:var(--panel);padding:14px;border-radius:10px}
+    .post h4{margin:0 0 8px}
+    .post p{margin:0;color:var(--muted);font-size:14px}
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:18px;margin-top:18px}
+    .form input,.form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    .small{font-size:13px;color:var(--muted)}
+    footer{padding:28px 0;color:var(--muted);font-size:14px}
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .grid,.blog{grid-template-columns:repeat(2,1fr)}
+      .modal-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:560px){
+      .grid,.blog{grid-template-columns:1fr}
+      nav{display:none}
+      h1{font-size:28px}
+    }
+  </style>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"Person","name":"Cristóbal C.","url":"https://tu-dominio-ejemplo.com/","jobTitle":"Diseñador y Desarrollador Frontend","sameAs":["https://www.linkedin.com/","https://github.com/"]},
+      {"@type":"WebSite","url":"https://tu-dominio-ejemplo.com/","name":"Portafolio Cristóbal C.","potentialAction":{"@type":"SearchAction","target":"https://tu-dominio-ejemplo.com/?s={search_term_string}","query-input":"required name=search_term_string"}},
+      {"@type":"Organization","name":"Cristóbal Creative","url":"https://tu-dominio-ejemplo.com/","logo":"https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&q=80&auto=format&fit=crop"}
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <main class="wrap" role="main">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo" aria-hidden="true">CC</div>
+        <div>
+          <div style="font-weight:800">Cristóbal C.</div>
+          <div class="small">Diseño & Desarrollo Frontend</div>
+        </div>
+      </a>
+
+      <nav aria-label="Principal">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#blog">Blog</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" aria-label="Intro">
+      <div>
+        <div class="eyebrow">Portafolio • Freelance</div>
+        <h1>Diseño web que comunica y convierte</h1>
+        <p class="lead">Me especializo en crear experiencias digitales limpias y efectivas: landings, tiendas online y sitios corporativos que venden más.</p>
+
+        <div class="skills" aria-hidden="false">
+          <div class="skill">UI/UX</div>
+          <div class="skill">HTML & CSS</div>
+          <div class="skill">React / Next.js</div>
+          <div class="skill">SEO técnico</div>
+          <div class="skill">Performance</div>
+        </div>
+
+        <div class="cta" style="margin-top:16px">
+          <button class="btn btn-primary" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Contratar proyecto</button>
+          <a class="btn btn-ghost" href="#proyectos">Ver proyectos</a>
+        </div>
+      </div>
+
+      <!-- Right card: quick info -->
+      <aside class="card" aria-label="Contacto rápido">
+        <strong>Contacto rápido</strong>
+        <div class="small" style="margin-top:6px">Email: <a href="mailto:cristobal@example.com" style="color:var(--accent)">cristobal@example.com</a></div>
+        <div class="small">Tel: +56 9 1234 5678</div>
+        <div style="margin-top:10px">
+          <a class="btn btn-primary" href="mailto:cristobal@example.com">Enviar email</a>
+        </div>
+        <div style="margin-top:12px" class="small">Tarifas desde $120.000 CLP • Entregas en 7-14 días</div>
+      </aside>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="servicios" aria-labelledby="servicios-title">
+      <h2 id="servicios-title">Servicios</h2>
+      <p class="small">Trabajo con equipos y clientes directos en distintos tipos de proyectos digitales.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px">
+        <div class="card">
+          <h3 style="margin:0 0 8px">Landing pages (CRO)</h3>
+          <p class="small">Diseños orientados a conversión, pruebas A/B y eventos para anuncios.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px">Tiendas online</h3>
+          <p class="small">Catálogos, carrito, pagos y optimización para SEO y velocidad.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px">Web corporativa</h3>
+          <p class="small">Branding digital, CMS y documentación para equipos internos.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px">Auditorías SEO & Performance</h3>
+          <p class="small">Reporte accionable para mejorar visibilidad y tiempos de carga.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="proyectos" aria-labelledby="proyectos-title">
+      <h2 id="proyectos-title">Proyectos seleccionados</h2>
+      <p class="small">Una selección de proyectos reales y demos que muestran enfoque en UX y resultados.</p>
+
+      <div class="filters" role="toolbar" aria-label="Filtrar proyectos">
+        <button class="filter active" data-filter="*">Todos</button>
+        <button class="filter" data-filter="landing">Landing</button>
+        <button class="filter" data-filter="ecommerce">E-commerce</button>
+        <button class="filter" data-filter="corporate">Corporativo</button>
+        <button class="filter" data-filter="brand">Branding</button>
+      </div>
+
+      <div class="grid" id="portfolioGrid" aria-live="polite">
+        <!-- Project 1 -->
+        <article class="project" data-type="landing" tabindex="0" role="button" aria-pressed="false" onclick="openModal('p1')">
+          <img src="https://images.unsplash.com/photo-1527358042973-5fdbf2a4b0d9?w=1200&q=80&auto=format&fit=crop" alt="Landing Curso Online">
+          <div class="project-body">
+            <div class="tag">Landing • Ads</div>
+            <h3 class="proj-title">Landing: Curso Digital</h3>
+            <p class="proj-desc">Landing optimizada para generación de leads, integrada con Google Ads y seguimiento de eventos.</p>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project" data-type="ecommerce" tabindex="0" role="button" aria-pressed="false" onclick="openModal('p2')">
+          <img src="https://images.unsplash.com/photo-1515165562835-c1b6b6e3a1b4?w=1200&q=80&auto=format&fit=crop" alt="Ecommerce">
+          <div class="project-body">
+            <div class="tag">E-commerce</div>
+            <h3 class="proj-title">Tienda Verde</h3>
+            <p class="proj-desc">Catálogo rápido y checkout optimizado. Integración con transbank / Stripe.</p>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project" data-type="corporate" tabindex="0" role="button" aria-pressed="false" onclick="openModal('p3')">
+          <img src="https://images.unsplash.com/photo-1559526324-593bc073d938?w=1200&q=80&auto=format&fit=crop" alt="Corporate website">
+          <div class="project-body">
+            <div class="tag">Corporativo</div>
+            <h3 class="proj-title">Consultora Nova</h3>
+            <p class="proj-desc">Sitio institucional con secciones de servicios, equipo y blog para SEO.</p>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project" data-type="brand" tabindex="0" role="button" aria-pressed="false" onclick="openModal('p4')">
+          <img src="https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?w=1200&q=80&auto=format&fit=crop" alt="Branding">
+          <div class="project-body">
+            <div class="tag">Branding</div>
+            <h3 class="proj-title">Marca — La Cosecha</h3>
+            <p class="proj-desc">Identidad visual, landing y piezas digitales para campaña de lanzamiento.</p>
+          </div>
+        </article>
+
+        <!-- more projects (repeat pattern for demo) -->
+      </div>
+    </section>
+
+    <!-- CASE STUDY MODAL -->
+    <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card" role="document">
+        <button id="closeModal" aria-label="Cerrar" style="float:right;background:transparent;border:0;color:var(--muted);font-weight:700;cursor:pointer">Cerrar ✕</button>
+        <div id="modalContent" class="modal-grid">
+          <!-- left: images / description -->
+          <div>
+            <h2 id="modal-title">Título del proyecto</h2>
+            <div class="meta">Cliente: Nombre • Rol: Diseño & Desarrollo • Año: 2025</div>
+            <p class="small">Descripción detallada del proyecto, objetivos, mi rol y resultados. Explica la estrategia de UX, decisiones de diseño, integración técnica y resultados cuantificables (ej. +37% en conversiones, reducción CPC, aumento de tráfico orgánico).</p>
+            <h3 style="margin-top:18px;color:var(--accent)">Solución</h3>
+            <ul class="small">
+              <li>Arquitectura de la landing orientada a conversión y velocidad.</li>
+              <li>Implementación de eventos para medir microconversions.</li>
+              <li>Optimización de imágenes y lazy-loading, entregado en 7 días.</li>
+            </ul>
+            <h3 style="margin-top:18px;color:var(--accent)">Resultados</h3>
+            <p class="small">Conversiones +34% • Tiempo medio de carga 1.2s • Aumento tráfico orgánico +22%</p>
+          </div>
+
+          <!-- right: visual -->
+          <aside>
+            <img id="modalImage" src="" alt="Vista del proyecto">
+            <div style="margin-top:12px">
+              <a id="viewDemo" class="btn btn-primary" href="#" target="_blank" rel="noopener">Ver demo</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOG -->
+    <section id="blog" aria-labelledby="blog-title">
+      <h2 id="blog-title">Últimos artículos</h2>
+      <p class="small">Escribe sobre procesos, guías rápidas y resultados — ayuda al SEO y posiciona tu expertise.</p>
+      <div class="blog">
+        <article class="post card">
+          <h4>Cómo optimizar una landing para Google Ads</h4>
+          <p class="small">Checklist técnico y de copy para reducir CPC y aumentar conversiones.</p>
+        </article>
+        <article class="post card">
+          <h4>Guía rápida: imágenes web (WebP, srcset y lazy)</h4>
+          <p class="small">Mejores prácticas para mejorar la velocidad y la experiencia de usuario.</p>
+        </article>
+        <article class="post card">
+          <h4>SEO técnico para freelancers</h4>
+          <p class="small">Cómo estructurar tus páginas para que Google entienda tu trabajo y te traiga clientes.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section aria-labelledby="testimonios-title" style="margin-top:26px">
+      <h2 id="testimonios-title">Testimonios</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px">
+        <div class="card"><strong>“Cristóbal transformó nuestro funnel. Leads mejor cualificados y menos gasto en ads.”</strong><div class="small" style="margin-top:8px">— Laura M., Marketing</div></div>
+        <div class="card"><strong>“Excelente comunicación y entregas a tiempo.”</strong><div class="small" style="margin-top:8px">— Andrés P., Founder</div></div>
+        <div class="card"><strong>“Recomendado: diseño limpio y enfoque en resultados.”</strong><div class="small" style="margin-top:8px">— Paula R., eCommerce</div></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contacto" aria-labelledby="contacto-title" style="margin-top:28px">
+      <h2 id="contacto-title">Contacto</h2>
+      <p class="small">¿Listo para empezar? Cuéntame tu proyecto y te respondo en <strong>24 horas hábiles</strong>.</p>
+
+      <div class="contact-grid">
+        <form class="form card" onsubmit="handleContact(event)">
+          <label class="small" for="name">Nombre</label>
+          <input id="name" name="name" type="text" required placeholder="Tu nombre completo">
+          <label class="small" for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="correo@ejemplo.com">
+          <label class="small" for="phone">Teléfono</label>
+          <input id="phone" name="phone" type="tel" placeholder="+56 9 ...">
+          <label class="small" for="service">Servicio</label>
+          <select id="service" name="service" required>
+            <option value="">Selecciona</option><option>Landing</option><option>E-commerce</option><option>Auditoría SEO</option><option>Otro</option>
+          </select>
+          <label class="small" for="msg">Mensaje</label>
+          <textarea id="msg" name="msg" rows="5" placeholder="Describe tu proyecto..."></textarea>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn btn-primary" type="submit">Enviar solicitud</button>
+            <a class="btn btn-ghost" href="mailto:cristobal@example.com">Enviar por email</a>
+          </div>
+          <div class="small" style="margin-top:8px">También disponible por WhatsApp: <a href="https://wa.me/56912345678" style="color:var(--accent)">+56 9 1234 5678</a></div>
+        </form>
+
+        <aside class="card">
+          <h3 style="margin-top:0">Datos</h3>
+          <p class="small">Ubicación: Santiago, Chile</p>
+          <p class="small">Disponibilidad: Freelance / Contratos por proyecto</p>
+          <p class="small">Tasas: desde $120.000 CLP</p>
+          <h4 style="margin-top:12px">Redes</h4>
+          <p class="small"><a href="#" style="color:var(--accent)">LinkedIn</a> • <a href="#" style="color:var(--accent)">GitHub</a> • <a href="#" style="color:var(--accent)">Behance</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <footer style="margin-top:36px">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
+        <div>
+          <div style="font-weight:800">Cristóbal C.</div>
+          <div class="small">Diseño & Desarrollo Frontend • Santiago, Chile</div>
+        </div>
+        <div class="small">© <span id="year"></span> • <a href="#" style="color:var(--accent)">Política de privacidad</a></div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Scripts: filtering, modal, contact (demo) -->
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Filters
+    const filters = document.querySelectorAll('.filter');
+    const projects = document.querySelectorAll('.project');
+    filters.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filters.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.getAttribute('data-filter');
+        projects.forEach(p => {
+          if(f === '*' || p.dataset.type === f) {
+            p.style.display = '';
+          } else {
+            p.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Modal content mapping (demo)
+    const projectData = {
+      p1:{
+        title:'Landing Curso Online',
+        client:'Academia Pro',
+        role:'Diseño & Desarrollo',
+        year:'2025',
+        image:'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80&auto=format&fit=crop',
+        demo:'#'
+      },
+      p2:{
+        title:'Tienda Verde',
+        client:'Tienda Verde',
+        role:'Frontend & Integración',
+        year:'2024',
+        image:'https://images.unsplash.com/photo-1515165562835-c1b6b6e3a1b4?w=1200&q=80&auto=format&fit=crop',
+        demo:'#'
+      },
+      p3:{
+        title:'Consultora Nova',
+        client:'Consultora Nova',
+        role:'Web Corporativa',
+        year:'2024',
+        image:'https://images.unsplash.com/photo-1559526324-593bc073d938?w=1200&q=80&auto=format&fit=crop',
+        demo:'#'
+      },
+      p4:{
+        title:'La Cosecha - Branding',
+        client:'La Cosecha',
+        role:'Branding & Landing',
+        year:'2023',
+        image:'https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?w=1200&q=80&auto=format&fit=crop',
+        demo:'#'
+      }
+    };
+
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalImage = document.getElementById('modalImage');
+    const viewDemo = document.getElementById('viewDemo');
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal();});
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+
+    function openModal(id){
+      const data = projectData[id];
+      if(!data) return;
+      modalTitle.textContent = data.title;
+      modalImage.src = data.image;
+      viewDemo.href = data.demo;
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(){
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+    }
+
+    // Demo contact handler: opens mailto with body (replace with real endpoint for production)
+    function handleContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const service = document.getElementById('service').value;
+      const msg = document.getElementById('msg').value.trim();
+      if(!name || !email || !service){
+        alert('Por favor completa los campos requeridos.');
+        return;
+      }
+      const subject = encodeURIComponent('Solicitud de contacto - Portafolio');
+      const body = encodeURIComponent(`Nombre: ${name}\nEmail: ${email}\nTel: ${phone}\nServicio: ${service}\n\nMensaje:\n${msg}`);
+      window.location.href = `mailto:cristobal@example.com?subject=${subject}&body=${body}`;
+    }
+  </script>
+
+  <!-- Performance & SEO suggestions (comentarios) -->
+  <!--
+    Recomendaciones para producción:
+      1) Servir imágenes en WebP y usar un CDN.
+      2) Añadir sitemap.xml y robots.txt.
+      3) Implementar OG tags por proyecto (OG dinámicos si haces SSR).
+      4) Integrar un backend para formularios (Netlify Forms, Formspree o EmailJS).
+      5) Añadir Analytics (GA4) y Search Console, y crear backlinks y perfiles profesionales.
+  -->
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda Online Simple | Productos Exclusivos</title>
+  <meta name="description" content="Tienda Online Simple en Chile. Compra productos exclusivos con envío a domicilio. Paga con tarjeta o transferencia. ¡Compra ahora!">
+  <meta name="keywords" content="tienda online, comprar en Chile, productos exclusivos, carrito de compras, ecommerce fácil">
+  <meta name="author" content="Tienda Online Simple">
+
+  <!-- Estilos -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+      color: #333;
+    }
+    header {
+      background: #222;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+    }
+    header input {
+      padding: 8px;
+      border-radius: 5px;
+      border: none;
+    }
+    nav {
+      background: #444;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+    }
+    section {
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .producto {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      padding-bottom: 15px;
+    }
+    .producto img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .producto h3 {
+      margin: 10px 0;
+    }
+    .producto p {
+      font-size: 14px;
+      color: #666;
+    }
+    .producto button {
+      background: #e63946;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .carrito {
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 30px;
+    }
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    footer img {
+      height: 30px;
+      margin: 0 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado -->
+  <header>
+    <h1>Tienda Online</h1>
+    <input type="text" placeholder="Buscar productos...">
+  </header>
+
+  <!-- Navegación -->
+  <nav>
+    <a href="#productos">Productos</a>
+    <a href="#carrito">Carrito</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <!-- Productos -->
+  <section id="productos">
+    <h2>Productos Destacados</h2>
+    <div class="productos">
+      <div class="producto">
+        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600" alt="Smartphone">
+        <h3>Smartphone X</h3>
+        <p>Teléfono inteligente con cámara de 108MP.</p>
+        <p><strong>$299.990</strong></p>
+        <button onclick="agregarCarrito('Smartphone X', 299990)">Agregar al carrito</button>
+      </div>
+      <div class="producto">
+        <img src="https://images.unsplash.com/photo-1512499617640-c2f999098c01?w=600" alt="Auriculares">
+        <h3>Auriculares Pro</h3>
+        <p>Sonido envolvente con cancelación de ruido.</p>
+        <p><strong>$79.990</strong></p>
+        <button onclick="agregarCarrito('Auriculares Pro', 79990)">Agregar al carrito</button>
+      </div>
+      <div class="producto">
+        <img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=600" alt="Reloj">
+        <h3>Reloj Inteligente</h3>
+        <p>Monitorea tu salud y conecta con tu smartphone.</p>
+        <p><strong>$149.990</strong></p>
+        <button onclick="agregarCarrito('Reloj Inteligente', 149990)">Agregar al carrito</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Carrito -->
+  <section id="carrito">
+    <h2>Carrito de Compras</h2>
+    <div class="carrito">
+      <ul id="listaCarrito"></ul>
+      <p><strong>Total: $<span id="total">0</span></strong></p>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <p><strong>Email:</strong> contacto@tiendaonline.cl</p>
+    <p><strong>Teléfono:</strong> +56 9 8765 4321</p>
+    <p><strong>Dirección:</strong> Av. Principal 456, Santiago, Chile</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Tienda Online. Todos los derechos reservados.</p>
+    <p>Aceptamos:</p>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Mastercard-logo.png" alt="Mastercard">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/Paypal_logo.png" alt="PayPal">
+  </footer>
+
+  <!-- Script carrito -->
+  <script>
+    let carrito = [];
+    let total = 0;
+
+    function agregarCarrito(nombre, precio) {
+      carrito.push({nombre, precio});
+      total += precio;
+      mostrarCarrito();
+    }
+
+    function mostrarCarrito() {
+      const lista = document.getElementById('listaCarrito');
+      lista.innerHTML = '';
+      carrito.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = `${item.nombre} - $${item.precio.toLocaleString('es-CL')}`;
+        lista.appendChild(li);
+      });
+      document.getElementById('total').textContent = total.toLocaleString('es-CL');
+    }
+  </script>
+
+</body>
+</html>

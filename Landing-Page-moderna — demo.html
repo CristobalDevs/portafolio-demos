@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LandingBoost — Landing pages que convierten | Diseño & Ads</title>
+  <meta name="description" content="LandingBoost crea landing pages modernas y optimizadas para aumentar conversiones: leads, ventas y suscriptores. Diseño rápido, SEO técnico y pruebas A/B."/>
+  <meta name="keywords" content="landing page, diseño web, páginas de aterrizaje, conversión, SEO, marketing digital, leads"/>
+  <link rel="canonical" href="https://landingboost.example/" />
+  <meta name="author" content="LandingBoost" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / social -->
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="LandingBoost — Landing pages que convierten" />
+  <meta property="og:description" content="LandingBoost crea landing pages modernas y optimizadas para aumentar conversiones: leads, ventas y suscriptores." />
+  <meta property="og:url" content="https://landingboost.example/" />
+  <meta property="og:site_name" content="LandingBoost" />
+  <meta property="og:image" content="https://landingboost.example/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@LandingBoost" />
+  <meta name="twitter:title" content="LandingBoost — Landing pages que convierten" />
+  <meta name="twitter:description" content="LandingBoost crea landing pages modernas y optimizadas para aumentar conversiones: leads, ventas y suscriptores." />
+  <meta name="theme-color" content="#0f172a">
+
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Basic styles (inline para demo) -->
+  <style>
+    :root{
+      --bg:#0f172a; --card:#0b1220; --accent:#06b6d4; --muted:#94a3b8; --glass: rgba(255,255,255,0.03);
+      --maxw:1200px; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:linear-gradient(180deg,#071025 0%,var(--bg) 100%); color:#e6eef6;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    .container{max-width:var(--maxw); margin:0 auto; padding:28px;}
+    header{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 0;}
+    .brand{display:flex; gap:12px; align-items:center; text-decoration:none; color:inherit;}
+    .logo {width:44px; height:44px; display:grid; place-items:center; border-radius:10px; background:linear-gradient(135deg,var(--accent),#7c3aed); font-weight:800;}
+    nav a{color:var(--muted); text-decoration:none; margin-left:18px; font-weight:600; font-size:14px;}
+    nav a:hover{color:var(--accent)}
+    .hero{display:grid; grid-template-columns:1fr 420px; gap:28px; align-items:center; padding:36px 0;}
+    .eyebrow{color:var(--accent); font-weight:700; font-size:13px; letter-spacing:0.6px}
+    h1{font-size:40px; margin:12px 0 12px; color: #fff; line-height:1.05;}
+    p.lead{color:var(--muted); font-size:16px; margin:0 0 18px;}
+    .cta{display:flex; gap:12px; flex-wrap:wrap;}
+    .btn{padding:12px 20px; border-radius:10px; font-weight:700; border:0; cursor:pointer;}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#7c3aed); color:#021026}
+    .btn-ghost{background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--muted)}
+    .card{background:var(--card); border-radius:14px; padding:20px; box-shadow: 0 6px 30px rgba(2,6,23,0.6);}
+    .features{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:28px 0;}
+    .feature{padding:16px; background:var(--glass); border-radius:10px;}
+    .feature h4{margin:8px 0 4px}
+    .feature p{margin:0; color:var(--muted); font-size:14px}
+    .mockup{width:100%; border-radius:10px; overflow:hidden; background:#061728; display:block; box-shadow:0 12px 40px rgba(2,6,23,0.7)}
+    .mockup img{width:100%; height:auto; display:block}
+    .stats{display:flex; gap:18px; margin-top:18px; align-items:center}
+    .stat{background:transparent; padding:10px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.03)}
+    .testimonials{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:22px}
+    footer{padding:36px 0 80px; color:var(--muted); font-size:14px}
+    .faq{margin-top:20px}
+    .faq-item{margin-bottom:10px; border-radius:10px; overflow:hidden}
+    .faq button{width:100%; text-align:left; padding:14px; font-weight:700; background:var(--glass); border:0; color:inherit; cursor:pointer}
+    .faq .panel{padding:12px 14px; color:var(--muted); background:rgba(255,255,255,0.02)}
+    /* responsiveness */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; gap:18px}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .testimonials{grid-template-columns:1fr}
+    }
+    @media (max-width:560px){
+      .features{grid-template-columns:1fr}
+      nav a{display:none}
+      .logo{width:40px;height:40px}
+      h1{font-size:30px}
+    }
+
+    /* simple form styles */
+    form input, form textarea{width:100%; padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.06); background:transparent; color:inherit; outline:none; margin-bottom:10px}
+    form label{font-size:13px; color:var(--muted); display:block; margin-bottom:6px}
+    .small{font-size:13px;color:var(--muted)}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  </style>
+
+  <!-- Structured data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://landingboost.example/#website",
+        "url": "https://landingboost.example/",
+        "name": "LandingBoost",
+        "description": "Landing pages modernas y optimizadas para aumentar conversiones",
+        "publisher": {
+          "@id": "https://landingboost.example/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://landingboost.example/#organization",
+        "name": "LandingBoost",
+        "url": "https://landingboost.example/",
+        "logo": "https://landingboost.example/assets/logo.png",
+        "sameAs": [
+          "https://www.facebook.com/landingboost",
+          "https://www.linkedin.com/company/landingboost"
+        ]
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://landingboost.example/#business",
+        "name": "LandingBoost",
+        "image": "https://landingboost.example/assets/office.jpg",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Av. Ejemplo 123",
+          "addressLocality": "Santiago",
+          "addressRegion": "RM",
+          "postalCode": "8320000",
+          "addressCountry": "CL"
+        },
+        "telephone": "+56-9-1234-5678",
+        "url": "https://landingboost.example/",
+        "priceRange": "$$$"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cuánto tarda en estar lista una landing page?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Generalmente entre 3 y 7 días hábiles dependiendo de la complejidad y del contenido que proporciones."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Incluyen optimización para anuncios (Google Ads / Facebook Ads)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí, entregamos la landing optimizada para conversiones y con eventos para medir en Google Analytics y píxel de Facebook."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <a class="brand" href="/" aria-label="LandingBoost Home">
+        <div class="logo" aria-hidden="true">LB</div>
+        <div>
+          <div style="font-weight:800">LandingBoost</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Landing pages que convierten</div>
+        </div>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#casos">Casos</a>
+        <a href="#precios">Precios</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-label="Hero - LandingBoost">
+      <div>
+        <div class="eyebrow">Landing optimizada • Entrega rápida</div>
+        <h1>Landing pages diseñadas para convertir visitantes en clientes</h1>
+        <p class="lead">Creamos páginas de aterrizaje enfocadas en resultados: mensajes claros, velocidad alta, seguimiento de eventos y A/B testing para maximizar cada peso de tu campaña.</p>
+
+        <div class="cta" role="group" aria-label="Llamadas a la acción">
+          <button class="btn btn-primary" onclick="document.getElementById('contacto-form').scrollIntoView({behavior:'smooth'})">Solicitar presupuesto</button>
+          <a href="#casos" class="btn btn-ghost" style="display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:10px">Ver casos de éxito</a>
+        </div>
+
+        <div class="stats" aria-hidden="true">
+          <div class="stat"><strong>+120</strong><div class="small">Landing creadas</div></div>
+          <div class="stat"><strong>+18%</strong><div class="small">Aumento promedio de conversiones</div></div>
+          <div class="stat"><strong>48h</strong><div class="small">Entrega mínima (exprés)</div></div>
+        </div>
+
+        <!-- features -->
+        <div class="features" aria-label="Características principales">
+          <div class="feature">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2v20" stroke="#06b6d4" stroke-width="2" stroke-linecap="round"/></svg>
+            <h4>Velocidad y rendimiento</h4>
+            <p>Optimización de imágenes, lazy-loading y correcto uso de cache para tiempos de carga bajos.</p>
+          </div>
+          <div class="feature">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#7c3aed" stroke-width="2"/></svg>
+            <h4>SEO técnico</h4>
+            <p>Marcado semántico, datos estructurados JSON-LD y meta tags listos para indexación.</p>
+          </div>
+          <div class="feature">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12h12" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+            <h4>Conversion focused</h4>
+            <p>Mensajes claros, formularios simples y pruebas A/B para mejorar rendimiento.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- right column: mockup + contact card -->
+      <div>
+        <div class="card" aria-hidden="false">
+          <div style="font-weight:800;font-size:16px">Demo: Landing para promoción de curso</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:6px">Ejemplo real con estructura optimizada para anuncios</div>
+          <div style="margin-top:12px" class="mockup">
+            <!-- Use srcset for responsive image: placeholders; substitute with reales -->
+            <img src="https://images.unsplash.com/photo-1521790797524-b2497295b8a2?w=1200&q=80&auto=format&fit=crop" 
+                 srcset="https://images.unsplash.com/photo-1521790797524-b2497295b8a2?w=400 400w,
+                         https://images.unsplash.com/photo-1521790797524-b2497295b8a2?w=800 800w,
+                         https://images.unsplash.com/photo-1521790797524-b2497295b8a2?w=1200 1200w"
+                 sizes="(max-width:600px) 100vw, 420px"
+                 alt="Mockup de landing page en escritorio y móvil" loading="lazy">
+          </div>
+
+          <div style="margin-top:12px">
+            <div style="display:flex;gap:8px;align-items:center">
+              <img src="https://via.placeholder.com/48" alt="Cliente logo" width="48" height="48" style="border-radius:8px">
+              <div>
+                <div style="font-weight:800">Academia Pro</div>
+                <div style="font-size:13px;color:var(--muted)">Aumento de leads en un 37% con CPC reducido</div>
+              </div>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:8px;">
+              <a class="btn btn-primary" href="#contacto" onclick="document.getElementById('contacto-form').scrollIntoView({behavior:'smooth'})">Pedir demo</a>
+              <a class="btn btn-ghost" href="#precios">Ver planes</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Casos -->
+    <section id="casos" aria-labelledby="casos-title">
+      <h2 id="casos-title" style="margin-top:16px">Casos de éxito</h2>
+      <p class="small" style="margin:6px 0 12px">Resultados reales de campañas con landing pages diseñadas por LandingBoost.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+        <article class="card" aria-labelledby="case1">
+          <h3 id="case1">Restaurante La Cucharita</h3>
+          <p class="small">Aumento en reservas online +42% y reducción de CPC 28%.</p>
+          <ul class="small" style="margin-top:8px;color:var(--muted)">
+            <li>Copy orientado a reserva inmediata</li>
+            <li>Formulario con reserva rápida + integración con WhatsApp</li>
+            <li>Mapa y horarios visibles para SEO local</li>
+          </ul>
+        </article>
+        <article class="card" aria-labelledby="case2">
+          <h3 id="case2">Academia Pro</h3>
+          <p class="small">Inscripciones a curso +37% en 2 meses.</p>
+        </article>
+        <article class="card" aria-labelledby="case3">
+          <h3 id="case3">Tienda Verde</h3>
+          <p class="small">Landing para promoción estacional: ventas +55% durante campaña.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Precios -->
+    <section id="precios" aria-labelledby="precios-title" style="margin-top:26px">
+      <h2 id="precios-title">Planes y precios</h2>
+      <p class="small">Planes pensados para campañas de Google Ads, Facebook Ads y email marketing.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+        <div class="card">
+          <h3>Exprés</h3>
+          <p class="small">Entrega rápida, ideal para campañas inmediatas</p>
+          <div style="font-weight:800;font-size:20px;margin:10px 0">$120.000 CLP</div>
+          <ul class="small" style="color:var(--muted)"><li>1 versión</li><li>Formulario + pixel</li><li>2 revisiones</li></ul>
+        </div>
+        <div class="card">
+          <h3>Pro</h3>
+          <p class="small">Optimización para conversión y A/B básico</p>
+          <div style="font-weight:800;font-size:20px;margin:10px 0">$220.000 CLP</div>
+          <ul class="small" style="color:var(--muted)"><li>2 versiones + test</li><li>Integración con Google Analytics</li><li>3 revisiones</li></ul>
+        </div>
+        <div class="card">
+          <h3>Premium</h3>
+          <p class="small">Landing + estrategia de campaña y seguimiento</p>
+          <div style="font-weight:800;font-size:20px;margin:10px 0">$420.000 CLP</div>
+          <ul class="small" style="color:var(--muted)"><li>Consultoría</li><li>Optimización por 30 días</li><li>Soporte</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section aria-label="Testimonios" style="margin-top:28px">
+      <h2>Lo que dicen nuestros clientes</h2>
+      <div class="testimonials">
+        <div class="card">
+          <div style="font-weight:800">María López — Restaurante La Cucharita</div>
+          <p class="small">“La landing fue perfecta para nuestras campañas: reservas subieron y la gente llegaba lista para comprar.”</p>
+        </div>
+        <div class="card">
+          <div style="font-weight:800">Javier Pérez — Academia Pro</div>
+          <p class="small">“Muy profesional, entrega rápida y el formulario trae leads cualificados.”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" aria-labelledby="faq-title" style="margin-top:24px">
+      <h2 id="faq-title">Preguntas frecuentes</h2>
+      <div class="faq-item card">
+        <button aria-expanded="false" aria-controls="faq1" onclick="toggleFAQ(event)">¿Cómo mido las conversiones?</button>
+        <div id="faq1" class="panel" hidden>Instalamos Google Analytics + eventos y, si lo pides, Facebook Pixel. También entregamos un pequeño manual para interpretar los datos.</div>
+      </div>
+      <div class="faq-item card">
+        <button aria-expanded="false" aria-controls="faq2" onclick="toggleFAQ(event)">¿Puedo usar mi dominio?</button>
+        <div id="faq2" class="panel" hidden>Sí, configuramos el DNS y publicamos la landing en tu dominio o subdominio (ej. oferta.tudominio.cl).</div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contacto" aria-labelledby="contacto-title" style="margin-top:26px">
+      <h2 id="contacto-title">Solicita tu presupuesto</h2>
+      <p class="small">Rellena el formulario y te responderemos en menos de 24 horas hábiles.</p>
+
+      <form id="contacto-form" class="card" onsubmit="handleSubmit(event)" aria-label="Formulario de contacto">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" required placeholder="Tu nombre completo" aria-required="true" />
+
+        <label for="email">Correo electrónico</label>
+        <input id="email" name="email" type="email" required placeholder="correo@ejemplo.com" aria-required="true" />
+
+        <label for="telefono">Teléfono (opcional)</label>
+        <input id="telefono" name="telefono" type="tel" placeholder="+56 9 1234 5678" />
+
+        <label for="mensaje">Descripción corta de tu proyecto</label>
+        <textarea id="mensaje" name="mensaje" rows="4" placeholder="Ej: Necesito landing para promover un curso online..." required></textarea>
+
+        <div style="display:flex;gap:8px;align-items:center; margin-top:6px;">
+          <button class="btn btn-primary" type="submit">Solicitar presupuesto</button>
+          <a class="btn btn-ghost" href="mailto:contacto@landingboost.example?subject=Presupuesto%20Landing" title="Enviar email">Enviar por email</a>
+        </div>
+
+        <p class="small" style="margin-top:10px">O contáctanos por WhatsApp: <a href="https://wa.me/56912345678" style="color:var(--accent)">+56 9 1234 5678</a></p>
+      </form>
+
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
+        <div style="max-width:420px">
+          <div style="font-weight:800">LandingBoost</div>
+          <div class="small">Landing pages diseñadas para maximizar conversiones y reducir costos por lead.</div>
+          <div style="margin-top:8px" class="small">© <span id="year"></span> LandingBoost. Todos los derechos reservados.</div>
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <div>
+            <div style="font-weight:700">Contacto</div>
+            <div class="small">contacto@landingboost.example</div>
+            <div class="small">+56 9 1234 5678</div>
+          </div>
+          <div>
+            <div style="font-weight:700">Síguenos</div>
+            <div class="small"><a href="#" style="color:var(--muted)">Facebook</a> • <a href="#" style="color:var(--muted)">LinkedIn</a></div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Minimal JS for form demo and FAQ -->
+  <script>
+    // Accessibility: set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // FAQ toggle
+    function toggleFAQ(e){
+      const btn = e.currentTarget;
+      const id = btn.getAttribute('aria-controls');
+      const panel = document.getElementById(id);
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      if(panel){
+        panel.hidden = expanded;
+      }
+    }
+
+    // Simple client-side form handler (demo)
+    function handleSubmit(e){
+      e.preventDefault();
+      const form = e.target;
+      const data = {
+        nombre: form.nombre.value.trim(),
+        email: form.email.value.trim(),
+        telefono: form.telefono.value.trim(),
+        mensaje: form.mensaje.value.trim()
+      };
+      // Basic validation
+      if(!data.nombre || !data.email || !data.mensaje){
+        alert('Por favor completa los campos requeridos.');
+        return;
+      }
+      // Demo behavior: open mailto with prefilled body (sustituir por fetch a tu backend o integración real)
+      const subject = encodeURIComponent('Solicitud de presupuesto - LandingBoost');
+      const body = encodeURIComponent(`Nombre: ${data.nombre}\nEmail: ${data.email}\nTeléfono: ${data.telefono}\n\nMensaje:\n${data.mensaje}`);
+      window.location.href = `mailto:contacto@landingboost.example?subject=${subject}&body=${body}`;
+    }
+  </script>
+
+  <!-- Performance hints (no blocking scripts) -->
+  <!--
+    Recomendaciones SEO y técnicas (para tu deploy real):
+      1) Usar imágenes optimizadas en WebP y servir desde CDN.
+      2) Configurar HTTP caching + gz/ brotli en servidor.
+      3) Añadir sitemap.xml y robots.txt.
+      4) Implementar analítica (GA4) y medición de eventos.
+      5) Generar versiones con SSR/ pre-render si tu CMS lo requiere.
+      6) Obtener backlinks y listados locales (Google Business) para SEO local.
+  -->
+</body>
+</html>
